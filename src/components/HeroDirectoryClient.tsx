@@ -211,16 +211,13 @@ export default function HeroDirectoryClient({ initialHeroes, provinces }: Props)
                   loading="lazy"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold px-2.5 py-1 bg-[#141715]/85 backdrop-blur-sm text-[#E6C36A] rounded-full">
-                    #{hero.no}
-                  </span>
-                  {hero.tahunSk && (
+                {hero.tahunSk && (
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5">
                     <span className="text-[10px] font-bold px-2.5 py-1 bg-white/90 text-[#141715] rounded-full">
                       SK {hero.tahunSk}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
                 <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white text-[#141715] flex items-center justify-center shadow-md group-hover:bg-crimson-800 group-hover:text-white transition-colors">
                   <ArrowUpRight className="w-4 h-4" />
                 </span>

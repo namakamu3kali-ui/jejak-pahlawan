@@ -76,7 +76,7 @@ export default async function HeroDetailPage({
             <ArrowLeft className="w-4 h-4" /> Kembali ke Pahlawan Nasional
           </Link>
           <span className="px-3.5 py-1 rounded-full bg-joy-yellowLight border-2 border-joy-yellow text-xs text-navy-900 font-extrabold">
-            Pahlawan Nasional #{hero.no}
+            Pahlawan Nasional Indonesia
           </span>
         </div>
       </div>
@@ -217,7 +217,6 @@ export default async function HeroDetailPage({
                 <Calendar className="w-4 h-4 text-crimson-800" /> Ringkasan Arsip
               </h3>
               <ul className="text-xs text-neutral-700 space-y-2">
-                <li>&bull; Nomor Urut Nasional: <strong>#{hero.no}</strong></li>
                 <li>&bull; Provinsi Asal: <strong>{hero.provinsi}</strong></li>
                 <li>&bull; Tahun Penganugerahan: <strong>{hero.tahunSk || "-"}</strong></li>
                 <li>&bull; Status Foto: <strong>{hero.hasPhoto ? "Potret Arsip Tersedia" : "Dalam Kurasi"}</strong></li>

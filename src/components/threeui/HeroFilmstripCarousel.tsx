@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Quote, Sparkles } from "lucide-react";
+import { Award, ChevronLeft, ChevronRight, Quote, Sparkles } from "lucide-react";
 import type { HeroPublic } from "@/lib/types";
 
 const CARD_ACCENTS = [
@@ -139,8 +139,8 @@ export default function HeroFilmstripCarousel({ heroes }: { heroes: HeroPublic[]
                 <div
                   className={`mt-2 h-[24%] rounded-2xl ${accent.footer} text-white px-2.5 flex items-center gap-2.5`}
                 >
-                  <span className="w-8 h-8 rounded-full bg-white text-navy-900 font-display text-xs font-bold grid place-items-center shrink-0 shadow-sm">
-                    #{String(hero.no).padStart(2, "0")}
+                  <span className="w-8 h-8 rounded-full bg-white text-joy-orange grid place-items-center shrink-0 shadow-sm">
+                    <Award className="w-4 h-4" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="font-display text-xs font-bold truncate text-white">
@@ -174,9 +174,9 @@ export default function HeroFilmstripCarousel({ heroes }: { heroes: HeroPublic[]
           <ChevronRight className="w-6 h-6" />
         </button>
 
-        {/* Bottom Playful Counter */}
+        {/* Bottom Playful Prompt */}
         <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-navy-900 text-xs font-extrabold text-white shadow-md">
-          Geser atau Klik Kartu &bull; {activeIndex + 1} / {items.length}
+          Geser atau Klik Kartu Pahlawan
         </div>
       </div>
 
@@ -185,7 +185,7 @@ export default function HeroFilmstripCarousel({ heroes }: { heroes: HeroPublic[]
         <div className="card-playful p-5 sm:p-6 bg-white">
           <div className="space-y-1.5 min-w-0">
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-joy-redLight text-joy-redDark">
-              {activeHero.provinsi} &bull; {activeHero.julukan || `Pahlawan Nasional #${activeHero.no}`}
+              {activeHero.provinsi} &bull; {activeHero.julukan || "Pahlawan Nasional Indonesia"}
             </div>
             <h3 className="font-display text-2xl font-bold text-navy-900">{activeHero.nama}</h3>
             {activeHero.quote && (
