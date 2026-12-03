@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Jejak Pahlawan",
   },
   icons: {
-    icon: "/icons/icon-192.png",
+    icon: "/icons/logo-jejak-pahlawan.png",
     apple: "/icons/icon-512.png",
   },
   keywords: [
