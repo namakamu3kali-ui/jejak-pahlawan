@@ -4,13 +4,19 @@ import { DatabaseSync } from "node:sqlite";
 import type { ArchiveDownloadLog, ArchiveItem, Article, CustomQuizQuestion, HeroAdmin, HeroPublic, ShopProduct, SiteSettings } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DATA_DIR, "pustaka-pahlawan.db");
+const SOURCE_DB_PATH = path.join(DATA_DIR, "pustaka-pahlawan.db");
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DB_PATH = IS_SERVERLESS ? "/tmp/pustaka-pahlawan.db" : SOURCE_DB_PATH;
 
 let dbInstance: DatabaseSync | null = null;
 
 export function getDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
-  if (!fs.existsSync(DATA_DIR)) {
+  if (IS_SERVERLESS) {
+    if (!fs.existsSync(DB_PATH) && fs.existsSync(SOURCE_DB_PATH)) {
+      fs.copyFileSync(SOURCE_DB_PATH, DB_PATH);
+    }
+  } else if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   const db = new DatabaseSync(DB_PATH);

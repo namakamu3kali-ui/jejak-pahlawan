@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    "/*": ["./data/pustaka-pahlawan.db"],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "10mb",
