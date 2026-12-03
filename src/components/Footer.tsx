@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Heart, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { Heart, Mail, MapPin, Sparkles } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 
 export default function Footer({ settings }: { settings: SiteSettings }) {
@@ -91,16 +91,9 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
             </h3>
             <p className="text-xs text-sky-100 leading-relaxed font-medium">
               Seluruh informasi pahlawan bersumber dari data resmi Keputusan Presiden dan
-              dikurasi agar mudah dipahami anak-anak. Data internal petugas makam tetap terjaga
-              aman di Panel Admin.
+              dikurasi secara khusus agar ramah, akurat, dan mudah dipahami oleh anak-anak,
+              pelajar, guru, serta keluarga Indonesia.
             </p>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-2 text-xs font-extrabold px-4 py-2.5 rounded-2xl bg-joy-yellow text-navy-900 border-b-4 border-joy-yellowDark hover:bg-[#FFD324] transition-all active:translate-y-0.5 active:border-b-2"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              Panel Admin &amp; Kurator
-            </Link>
           </div>
         </div>
       </div>

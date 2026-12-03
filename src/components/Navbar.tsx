@@ -10,7 +10,6 @@ import {
   Gamepad2,
   Home,
   Menu,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   X,
@@ -109,7 +108,7 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
           })}
         </nav>
 
-        {/* Right Playful CTA + Subtle Admin Button */}
+        {/* Right Playful CTA */}
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <Link
             href="/kuis"
@@ -117,13 +116,6 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
           >
             <Gamepad2 className="w-4 h-4" />
             Main Kuis!
-          </Link>
-          <Link
-            href="/admin"
-            title="Panel Admin"
-            className="w-10 h-10 rounded-2xl border-2 border-b-4 border-slate-200 bg-white hover:bg-slate-100 text-navy-700 hover:text-navy-900 flex items-center justify-center transition-all active:translate-y-0.5 active:border-b-2"
-          >
-            <ShieldCheck className="w-4 h-4" />
           </Link>
         </div>
 
@@ -169,14 +161,6 @@ export default function Navbar({ settings }: { settings: SiteSettings }) {
               </Link>
             );
           })}
-          <Link
-            href="/admin"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-3 px-4 py-3 text-sm font-bold rounded-2xl border-2 border-dashed border-slate-300 text-navy-600 hover:bg-white"
-          >
-            <ShieldCheck className="w-4 h-4" />
-            Panel Admin (Guru &amp; Kurator)
-          </Link>
         </div>
       )}
     </header>
