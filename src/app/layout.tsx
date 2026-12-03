@@ -40,6 +40,10 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Jejak Pahlawan",
   },
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-512.png",
+  },
   keywords: [
     "Pahlawan Nasional Indonesia",
     "Belajar Sejarah Anak",

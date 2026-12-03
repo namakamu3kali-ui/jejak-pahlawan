@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,8 +10,6 @@ import {
   Quote,
   Search,
   Sparkles,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 
@@ -158,19 +156,6 @@ export default function InteractiveIndonesiaMapHero({
   const [activeRegion, setActiveRegion] = useState<"Semua" | ProvincePin["region"]>("Semua");
   const [showProvinceList, setShowProvinceList] = useState(false);
   const [heroSearch, setHeroSearch] = useState("");
-  const [muted, setMuted] = useState(true);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const toggleSound = () => {
-    const nextMuted = !muted;
-    setMuted(nextMuted);
-    if (videoRef.current) {
-      videoRef.current.muted = nextMuted;
-      if (!nextMuted) {
-        videoRef.current.play().catch(() => {});
-      }
-    }
-  };
 
   const visiblePins = useMemo(() => {
     if (activeRegion === "Semua") return PROVINCE_PINS;
@@ -214,11 +199,10 @@ export default function InteractiveIndonesiaMapHero({
         <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border-[4px] border-b-[8px] border-white shadow-2xl bg-[#CBE6F2] select-none">
           {/* Animated Clay Map Video Background */}
           <video
-            ref={videoRef}
             src="/videos/peta-indonesia-clay.mp4"
             autoPlay
             loop
-            muted={muted}
+            muted
             playsInline
             className="w-full h-full object-cover"
           />
@@ -233,17 +217,6 @@ export default function InteractiveIndonesiaMapHero({
               <span className="sm:hidden">Klik titik provinsi di peta!</span>
             </div>
           </div>
-
-          {/* Top-Right Sound Toggle */}
-          <button
-            type="button"
-            onClick={toggleSound}
-            title={muted ? "Nyalakan suara peta" : "Matikan suara peta"}
-            className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/92 hover:bg-joy-yellow backdrop-blur-md border-2 border-b-4 border-slate-200 hover:border-joy-yellowDark text-xs font-extrabold text-navy-900 shadow-md transition-all active:translate-y-0.5 active:border-b-2"
-          >
-            {muted ? <VolumeX className="w-4 h-4 text-navy-500" /> : <Volume2 className="w-4 h-4 text-joy-greenDark" />}
-            <span className="hidden sm:inline">{muted ? "Suara Mati" : "Suara Aktif"}</span>
-          </button>
 
           {/* CLICKABLE PROVINCE PINS OVERLAY */}
           <div className="absolute inset-0 z-10">
