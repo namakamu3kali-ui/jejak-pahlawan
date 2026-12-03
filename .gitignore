@@ -1,0 +1,20 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Local env files
+.env
+.env*.local
+
+# Large raw source PDF (630 MB - jangan ikut ke GitHub)
+*.pdf
+
+# SQLite transient WAL/SHM lock files (keep main .db file!)
+data/*.db-wal
+data/*.db-shm
+
+# OS / Editor
+.DS_Store
+Thumbs.db

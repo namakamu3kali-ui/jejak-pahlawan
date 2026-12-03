@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fffdf7;
+    color: #1f2a44;
+  }
+
+  body {
+    background-color: #fffdf7;
+    color: #1f2a44;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+  }
+}
+
+/* Playful Duolingo-style 3D Tactile Buttons */
+@layer components {
+  .btn-3d {
+    @apply inline-flex items-center justify-center gap-2 font-display font-bold tracking-wide rounded-2xl border-2 border-b-[5px] transition-all duration-150 select-none active:translate-y-[3px] active:border-b-2;
+  }
+
+  .btn-3d-green {
+    @apply btn-3d bg-joy-green hover:bg-[#64DB0B] text-white border-joy-greenDark;
+  }
+
+  .btn-3d-yellow {
+    @apply btn-3d bg-joy-yellow hover:bg-[#FFD324] text-navy-900 border-joy-yellowDark;
+  }
+
+  .btn-3d-red {
+    @apply btn-3d bg-joy-red hover:bg-[#FF6161] text-white border-joy-redDark;
+  }
+
+  .btn-3d-blue {
+    @apply btn-3d bg-joy-blue hover:bg-[#33BCFF] text-white border-joy-blueDark;
+  }
+
+  .btn-3d-white {
+    @apply btn-3d bg-white hover:bg-cream-100 text-navy-900 border-slate-200;
+  }
+
+  .card-playful {
+    @apply bg-white rounded-3xl border-2 border-b-[5px] border-slate-200 transition-all duration-200;
+  }
+
+  .card-playful-hover {
+    @apply card-playful hover:-translate-y-1 hover:border-joy-blue;
+  }
+}
+
+/* Gentle floating animation for decorative icons/badges */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 5.2s ease-in-out 1.2s infinite;
+}
+
+/* Polka-dot playful background pattern */
+.bg-playful-dots {
+  background-image: radial-gradient(rgba(28, 176, 246, 0.16) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+/* Editorial hairlines (kept for compatibility with other pages) */
+.editorial-rule {
+  border-top: 2px dashed rgba(31, 42, 68, 0.12);
+}
+
+.editorial-double-rule {
+  border-top: 3px solid #ffc800;
+  border-bottom: 2px solid #ff4b4b;
+  height: 8px;
+}
+
+/* Rich Text Editor & Rendered Story Typography */
+.prose-rich:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.prose-rich p {
+  margin-bottom: 0.9em;
+}
+
+.prose-rich p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-rich ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.9em;
+}
+
+.prose-rich ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.9em;
+}
+
+.prose-rich li {
+  margin-bottom: 0.25em;
+}
+
+/* Exclusive Archive View-Only Protection */
+.exclusive-protected {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+@media print {
+  .exclusive-protected {
+    display: none !important;
+  }
+}

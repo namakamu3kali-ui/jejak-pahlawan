@@ -1,0 +1,32 @@
+{
+  "total_csv": 235,
+  "total_pdf_pairs": 216,
+  "total_matched": 216,
+  "with_photos": 216,
+  "without_photos": 19,
+  "with_quotes": 200,
+  "with_birth_date": 210,
+  "unmatched_csv_names": [
+    "Jenderal TNI (Purn) Maraden Panggabean",
+    "Sultan Muhammad Ali Abdul Jalil Muazzam Syah (Marhum Pekan)",
+    "K.H. Wasyid",
+    "Jenderal KKO (Purn) Ali Sadikin",
+    "Jenderal Polisi (Purn) Drs. Hoegeng Iman Santoso",
+    "Sutan Takdir Alisjahbana",
+    "K.H. Abbas Abdul Jamil",
+    "Marsekal TNI (Purn) R. Suryadi Suryadarma",
+    "R.M. Margono Djojohadikusumo",
+    "Mr. Ali Sastroamidjojo",
+    "K.H. M. Yusuf Hasyim",
+    "Letkol Moch. Sroedji",
+    "Mayjen TNI (Purn) Soengkono",
+    "Sultan Ibrahim Chaliluddin",
+    "Drs. Franciscus Xaverius Seda",
+    "Jenderal TNI (Purn) M. Jusuf",
+    "Muslim Muhammad Khalifah (Kiai Modjo)",
+    "Abdoel Moethalib Sangadji",
+    "Mohammad Roem"
+  ],
+  "unmatched_pdf_entries": [],
+  "low_score_matches": []
+}
